@@ -1,0 +1,22 @@
+# The live site (www.yuan-meng.com) is the Hugo site in
+# https://github.com/Yuan-Meng/yuan-meng.github.io (branch main), which is also
+# published to https://yuan-meng.github.io. This repository only holds an old
+# Jekyll template, so the build downloads the Hugo site and builds that instead.
+[build]
+  command = 'bash scripts/netlify-build.sh "$URL"'
+  publish = "site/public_netlify"
+
+[build.environment]
+  HUGO_VERSION = "0.138.0"
+  NODE_VERSION = "18.16.0"
+
+[context.deploy-preview]
+  command = 'bash scripts/netlify-build.sh "$DEPLOY_PRIME_URL" --buildFuture'
+
+[context.branch-deploy]
+  command = 'bash scripts/netlify-build.sh "$DEPLOY_PRIME_URL"'
+
+[[redirects]]
+  from = "/npmjs/*"
+  to = "/npmjs/"
+  status = 200
